@@ -6,8 +6,8 @@ kpEl.innerHTML=`<header><div class="wrap">
 </div></header>
 <div class="wrap"><div class="kmain" id="view"></div></div>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
-  <a href="#recipes" data-t="recipes"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Recipes</a>
   <a href="#residences" data-t="residences"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Residences &amp; Yachts</a>
+  <a href="#recipes" data-t="recipes"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Recipes</a>
   <a href="#preferences" data-t="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/></svg>Preferences</a>
 </div></nav>
 <div class="sheet" id="sheet" hidden><div class="kcard" role="dialog" aria-modal="true" aria-labelledby="sheetT">
@@ -35,7 +35,7 @@ const REVIEW="__review",FAVS="__favs";
 const fOrder=f=>{const i=FOLDERS.indexOf(f);return i<0?99:i;};
 const SUBS={menus:"Menus",contacts:"Phone",orders:"Orders"};
 const PH={recipes:"Search recipes or ingredients",residences:"Search residences and yachts",people:"Search names, allergies, likes",menus:"Search dishes and notes",contacts:"Search names and numbers",orders:"Search suppliers, restaurants, items"};
-const S={db:null,data:{recipes:{},menus:{},contacts:{},orders:{},residences:{},people:{}},view:"recipes",res:null,sub:"menus",q:"",otype:"supplier",write:true,loaded:false,open:null};
+const S={db:null,data:{recipes:{},menus:{},contacts:{},orders:{},residences:{},people:{}},view:"residences",res:null,sub:"menus",q:"",otype:"supplier",write:true,loaded:false,open:null};
 const FORMS={
  menus:[{k:"date",l:"Date",t:"date"},{k:"location",l:"Residence or yacht",list:"locs"},{k:"meal",l:"Meal",opts:["Breakfast","Lunch","Dinner","Event"]},{k:"guests",l:"Guests"},{k:"courses",l:"Dishes, one per line (a recipe name links to the card)",t:"area"},{k:"notes",l:"Notes (allergies, feedback, what to change)",t:"area"}],
  contacts:[{k:"name",l:"Name"},{k:"category",l:"Category",opts:["Supplier","Restaurant","Household","Maintenance","Emergency","Other"]},{k:"phone",l:"Phone",t:"tel"},{k:"alt",l:"Second number",t:"tel"},{k:"email",l:"Email",t:"email"},{k:"location",l:"Residence or yacht (blank shows it everywhere)",list:"locs"},{k:"notes",l:"Notes (account number, order cut-off, usual order)",t:"area"}],
@@ -273,8 +273,8 @@ $("addBtn").onclick=()=>{if(S.view==="recipes")form("recipes",null,S.folder?{sec
 let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;render();},120);});
 function route(){
   const h=location.hash.slice(1);
-  let v="recipes",res=null;
-  S.folder=h.startsWith("f-")?decodeURIComponent(h.slice(2)):null;if(h==="residences")v="residences";else if(h==="preferences")v="people";else if(h.startsWith("r-")){v="res";res=h.slice(2);}
+  let v="residences",res=null;
+  S.folder=h.startsWith("f-")?decodeURIComponent(h.slice(2)):null;if(h==="recipes"||S.folder!==null)v="recipes";else if(h==="preferences")v="people";else if(h.startsWith("r-")){v="res";res=h.slice(2);}
   if(v!==S.view||res!==S.res||S.folder!==S.lastFolder){S.lastFolder=S.folder;S.view=v;S.res=res;S.q="";$("q").value="";closeSheet();window.scrollTo(0,0);}
   render();
 }
